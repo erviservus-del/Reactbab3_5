@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumpulan Bab 3</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    section { display: none; margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    section.active { display: block; }
+  </style>
+</head>
+<body>
+  <h1>Kumpulan React Bab 3</h1>
+
+  <section id="ex01"><div id="root01"></div></section>
+  <section id="ex02"><div id="root02"></div></section>
+  <section id="ex03"><div id="root03"></div></section>
+  <section id="ex04"><div id="root04"></div></section>
+  <section id="ex05"><div id="root05a"></div><div id="root05b"></div></section>
+  <section id="ex06"><div id="root06"></div></section>
+  <section id="ex07"><div id="root07"></div></section>
+  <section id="ex08"><div id="root08"></div></section>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+
+  <script>
+    // 01
+    const el01 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "01. Hello World"),
+      React.createElement("p", {}, "Hello World dari React!")
+    ]);
+    ReactDOM.render(el01, document.getElementById("root01"));
+
+    // 02
+    const el02 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "02. Render ke body"),
+      React.createElement("p", { style: { color: "green" } }, "Halo React dari no 02!")
+    ]);
+    ReactDOM.render(el02, document.getElementById("root02"));
+
+    // 03
+    const el03 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "03. createElement"),
+      React.createElement("p", { style: { color: "blue" } }, "Hello React dari no 03!")
+    ]);
+    ReactDOM.render(el03, document.getElementById("root03"));
+
+    // 04
+    const el04 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "04. dom-render"),
+      React.createElement("p", { style: { color: "purple" } }, "Hello React dari no 04!")
+    ]);
+    ReactDOM.render(el04, document.getElementById("root04"));
+
+    // 05
+    const el05a = React.createElement("div", {}, [
+      React.createElement("h2", {}, "05. multiple_render"),
+      React.createElement("p", {}, "ello React dari no 05")
+    ]);
+    const el05b = React.createElement("img", {
+      src: "https://www.ruparupa.com/blog/wp-content/uploads/2022/09/Tips-memilih-kandang-landak-mini-yang-tepat-1.jpg",
+      width: "200"
+    });
+    ReactDOM.render(el05a, document.getElementById("root05a"));
+    ReactDOM.render(el05b, document.getElementById("root05b"));
+
+    // 06
+    const el06 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "06. nested_element"),
+      React.createElement("ul", {}, [
+        React.createElement("li", {}, "Espresso"),
+        React.createElement("li", {}, "Cappuccino"),
+        React.createElement("li", {}, "Moccacino")
+      ])
+    ]);
+    ReactDOM.render(el06, document.getElementById("root06"));
+
+    // 07
+    const el07 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "07. nested_element_key"),
+      React.createElement("ul", {}, [
+        React.createElement("li", { key: "a" }, "Espresso"),
+        React.createElement("li", { key: "b" }, "Cappuccino"),
+        React.createElement("li", { key: "c" }, "Moccacino")
+      ])
+    ]);
+    ReactDOM.render(el07, document.getElementById("root07"));
+
+    // 08
+    const el08 = React.createElement("div", {}, [
+      React.createElement("h2", {}, "08. exercise"),
+      React.createElement("ul", {}, [
+        React.createElement("li", { key: "a" },
+          React.createElement("a", { href: "https://id.wikipedia.org/wiki/Espreso", target: "_blank" }, "Espresso")
+        ),
+        React.createElement("li", { key: "b" },
+          React.createElement("a", { href: "https://id.wikipedia.org/wiki/Kapucino", target: "_blank" }, "Cappuccino")
+        ),
+        React.createElement("li", { key: "c" },
+          React.createElement("a", { href: "https://id.wikipedia.org/wiki/Moka", target: "_blank" }, "Moccacino")
+        )
+      ])
+    ]);
+    ReactDOM.render(el08, document.getElementById("root08"));
+
+    // --- show/hide sesuai hash ---
+    function showFromHash() {
+      const hash = window.location.hash.replace("#", "");
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+
+      if (hash) {
+        const id = "ex" + hash.padStart(2, "0");
+        const target = document.getElementById(id);
+        if (target) {
+          target.classList.add("active");
+          return;
+        }
+      }
+      // default tampil semua
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("active"));
+    }
+
+    showFromHash();
+    window.addEventListener("hashchange", showFromHash);
+  </script>
+</body>
+</html>

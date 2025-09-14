@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpulan React Bab 4 (1-18)</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  section { display: none; margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+  section.active { display: block; }
+  h2 { margin-bottom: 0.5rem; }
+  button { margin: 0.2rem; }
+  table, th, td { border: 1px solid black; border-collapse: collapse; padding: 0.4rem 0.6rem; }
+</style>
+</head>
+<body>
+
+<h1>Kumpulan Contoh React Bab 4</h1>
+
+<!-- Sections -->
+<section id="ex01"><div id="root01"></div></section>
+<section id="ex02"><div id="root02"></div></section>
+<section id="ex03"><div id="root03"></div></section>
+<section id="ex04"><div id="root04"></div></section>
+<section id="ex05"><div id="root05"></div></section>
+<section id="ex06"><div id="root06"></div></section>
+<section id="ex07"><div id="root07"></div></section>
+<section id="ex08"><div id="root08"></div></section>
+<section id="ex09"><div id="root09"></div></section>
+<section id="ex10"><div id="root10"></div></section>
+<section id="ex11"><div id="root11"></div></section>
+<section id="ex12"><div id="root12"></div></section>
+<section id="ex13"><div id="root13"></div></section>
+<section id="ex14"><div id="root14"></div></section>
+<section id="ex15"><div id="root15"></div></section>
+<section id="ex16"><div id="root16"></div></section>
+<section id="ex17"><div id="root17"></div></section>
+<section id="ex18"><div id="root18"></div></section>
+
+<!-- React CDN -->
+<script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+<script type="text/babel">
+// ========== 01. State sederhana ==========
+function StateExample() {
+  const [count, setCount] = React.useState(0);
+  return (
+    <div>
+      <h2>01. State sederhana</h2>
+      <p>Counter: {count}</p>
+      <button onClick={() => setCount(count+1)}>Tambah</button>
+      <button onClick={() => setCount(count-1)}>Kurang</button>
+    </div>
+  );
+}
+ReactDOM.render(<StateExample />, document.getElementById("root01"));
+
+// ========== 02. Form input ==========
+function FormExample() {
+  const [name, setName] = React.useState("");
+  return (
+    <div>
+      <h2>02. Form input</h2>
+      <input type="text" placeholder="Nama" value={name} onChange={e => setName(e.target.value)} />
+      <p>Halo, {name || "..."}</p>
+    </div>
+  );
+}
+ReactDOM.render(<FormExample />, document.getElementById("root02"));
+
+// ========== 03. List dinamis ==========
+function ListExample() {
+  const [items, setItems] = React.useState(["React","Vue","Angular"]);
+  return (
+    <div>
+      <h2>03. List dinamis</h2>
+      <ul>{items.map((item,i)=><li key={i}>{item}</li>)}</ul>
+      <button onClick={()=>setItems([...items,"Svelte"])}>Tambah Svelte</button>
+    </div>
+  );
+}
+ReactDOM.render(<ListExample />, document.getElementById("root03"));
+
+// ========== 04. Conditional render ==========
+function ConditionalExample() {
+  const [loggedIn, setLoggedIn] = React.useState(false);
+  return (
+    <div>
+      <h2>04. Conditional render</h2>
+      {loggedIn ? <p>Selamat datang!</p> : <p>Silakan login</p>}
+      <button onClick={()=>setLoggedIn(!loggedIn)}>Toggle Login</button>
+    </div>
+  );
+}
+ReactDOM.render(<ConditionalExample />, document.getElementById("root04"));
+
+// ========== 05. Table data ==========
+function TableExample() {
+  const students = [
+    {nama:"Andi", umur:20, jurusan:"TI"},
+    {nama:"Budi", umur:21, jurusan:"SI"},
+    {nama:"Citra", umur:19, jurusan:"MI"}
+  ];
+  return (
+    <div>
+      <h2>05. Table data</h2>
+      <table>
+        <thead><tr><th>Nama</th><th>Umur</th><th>Jurusan</th></tr></thead>
+        <tbody>
+          {students.map((s,i)=><tr key={i}><td>{s.nama}</td><td>{s.umur}</td><td>{s.jurusan}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+ReactDOM.render(<TableExample />, document.getElementById("root05"));
+
+// ========== 06. Event click ==========
+function ClickExample() {
+  const handleClick = ()=>alert("Tombol di klik");
+  return (
+    <div>
+      <h2>06. Event click</h2>
+      <button onClick={handleClick}>Klik saya</button>
+    </div>
+  );
+}
+ReactDOM.render(<ClickExample />, document.getElementById("root06"));
+
+// ========== 07. Props sederhana ==========
+function Greeting(props){ return <p>Halo, {props.name}!</p>; }
+function PropsExample() {
+  return (
+    <div>
+      <h2>07. Props sederhana</h2>
+      <Greeting name="Andi"/>
+      <Greeting name="Budi"/>
+    </div>
+  );
+}
+ReactDOM.render(<PropsExample />, document.getElementById("root07"));
+
+// ========== 08. State lebih kompleks ==========
+function ComplexState() {
+  const [user, setUser] = React.useState({name:"Lisa", umur:18});
+  return (
+    <div>
+      <h2>08. State lebih kompleks</h2>
+      <p>Nama: {user.name}</p>
+      <p>Umur: {user.umur}</p>
+      <button onClick={()=>setUser({...user, umur:user.umur+1})}>Tambah Umur</button>
+    </div>
+  );
+}
+ReactDOM.render(<ComplexState />, document.getElementById("root08"));
+
+// ========== 09. Effect sederhana ==========
+function EffectExample() {
+  const [count, setCount] = React.useState(0);
+  React.useEffect(()=>console.log("Count berubah:", count), [count]);
+  return (
+    <div>
+      <h2>09. Effect sederhana</h2>
+      <p>Count: {count}</p>
+      <button onClick={()=>setCount(count+1)}>Tambah</button>
+    </div>
+  );
+}
+ReactDOM.render(<EffectExample />, document.getElementById("root09"));
+
+// ========== 10. Toggle show/hide ==========
+function ToggleExample() {
+  const [show, setShow] = React.useState(true);
+  return (
+    <div>
+      <h2>10. Toggle show/hide</h2>
+      {show && <p>Ini terlihat</p>}
+      <button onClick={()=>setShow(!show)}>Toggle</button>
+    </div>
+  );
+}
+ReactDOM.render(<ToggleExample />, document.getElementById("root10"));
+
+// ========== 11. Map Array ==========
+const kopis = ["Espresso","Cappuccino","Moccacino"];
+function MapExample() {
+  return (
+    <div>
+      <h2>11. Map Array</h2>
+      <ul>{kopis.map((k,i)=><li key={i}>{k}</li>)}</ul>
+    </div>
+  );
+}
+ReactDOM.render(<MapExample />, document.getElementById("root11"));
+
+// ========== 12. Map Array dengan Key ==========
+function MapKeyExample() {
+  return (
+    <div>
+      <h2>12. Map Array dengan Key</h2>
+      <ul>{kopis.map(k => <li key={k}>{k}</li>)}</ul>
+    </div>
+  );
+}
+ReactDOM.render(<MapKeyExample />, document.getElementById("root12"));
+
+// ========== 13. Map Exercise Tabel Mahasiswa ==========
+const mahasiswas = [
+  {nama:"Eka", umur:19, jurusan:"TI"},
+  {nama:"Lisa", umur:18, jurusan:"SI"},
+  {nama:"Rudi", umur:19, jurusan:"TE"}
+];
+function MapTable() {
+  return (
+    <div>
+      <h2>13. Map Exercise Tabel Mahasiswa</h2>
+      <table>
+        <thead><tr><th>Nama</th><th>Umur</th><th>Jurusan</th></tr></thead>
+        <tbody>
+          {mahasiswas.map((m,i)=><tr key={i}><td>{m.nama}</td><td>{m.umur}</td><td>{m.jurusan}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+ReactDOM.render(<MapTable />, document.getElementById("root13"));
+
+// ========== 14. Event Inline ==========
+function EventInline() {
+  return (
+    <div>
+      <h2>14. Event Inline</h2>
+      <button onClick={()=>alert("Tombol di klik")}>Click me</button>
+    </div>
+  );
+}
+ReactDOM.render(<EventInline />, document.getElementById("root14"));
+
+// ========== 15. Event Function ==========
+function EventFunction() {
+  const onClickHandler = ()=>alert("Tombol di klik");
+  return (
+    <div>
+      <h2>15. Event Function</h2>
+      <button onClick={onClickHandler}>Click me</button>
+    </div>
+  );
+}
+ReactDOM.render(<EventFunction />, document.getElementById("root15"));
+
+// ========== 16. Form Dynamic List ==========
+function DynamicList() {
+  const [items,setItems] = React.useState(["Item1","Item2"]);
+  const addItem = ()=>setItems([...items,"Item"+(items.length+1)]);
+  return (
+    <div>
+      <h2>16. Form Dynamic List</h2>
+      <ul>{items.map((it,i)=><li key={i}>{it}</li>)}</ul>
+      <button onClick={addItem}>Tambah Item</button>
+    </div>
+  );
+}
+ReactDOM.render(<DynamicList />, document.getElementById("root16"));
+
+// ========== 17. Controlled Checkbox ==========
+function CheckboxExample() {
+  const [checked, setChecked] = React.useState(false);
+  return (
+    <div>
+      <h2>17. Controlled Checkbox</h2>
+      <input type="checkbox" checked={checked} onChange={()=>setChecked(!checked)}/> Centang saya
+      <p>{checked ? "Tercentang" : "Belum dicentang"}</p>
+    </div>
+  );
+}
+ReactDOM.render(<CheckboxExample />, document.getElementById("root17"));
+
+// ========== 18. Select Option ==========
+function SelectExample() {
+  const [fruit, setFruit] = React.useState("");
+  return (
+    <div>
+      <h2>18. Select Option</h2>
+      <select value={fruit} onChange={e=>setFruit(e.target.value)}>
+        <option value="">-- Pilih buah --</option>
+        <option value="Apel">Apel</option>
+        <option value="Pisang">Pisang</option>
+        <option value="Mangga">Mangga</option>
+      </select>
+      <p>Buah yang dipilih: {fruit || "..."}</p>
+    </div>
+  );
+}
+ReactDOM.render(<SelectExample />, document.getElementById("root18"));
+
+// =================== Hash Navigation ===================
+function showFromHash(){
+  const hash = window.location.hash.replace("#","");
+  document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+  if(hash){
+    const target = document.getElementById("ex"+hash.padStart(2,"0"));
+    if(target) target.classList.add("active");
+    return;
+  }
+  // Default: semua aktif
+  document.querySelectorAll("section").forEach(sec=>sec.classList.add("active"));
+}
+showFromHash();
+window.addEventListener("hashchange", showFromHash);
+</script>
+</body>
+</html>
